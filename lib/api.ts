@@ -18,6 +18,7 @@ interface FetchNotesParams {
   page?: number;
   search?: string;
   perPage?: number;
+  tag?: NoteTag;
 }
 
 type FetchNotesResponse = {
@@ -32,12 +33,17 @@ export const fetchNotes = async ({
   page = 1,
   perPage = 12,
   search = "",
+  tag,
 }: FetchNotesParams): Promise<FetchNotesResponse> => {
   const params: Record<string, string | number> = { page, perPage };
 
   if (search) {
     params.search = search;
   }
+  if (tag) {
+    params.tag = tag;
+  }
+  console.log(params);
 
   const response = await axiosInstance.get<FetchNotesResponse>(NOTES_ENDPOINT, {
     params: params,

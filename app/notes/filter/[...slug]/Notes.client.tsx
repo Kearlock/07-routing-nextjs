@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { fetchNotes } from "@/lib/api";
 import { useDebounce } from "use-debounce";
-import type { Note } from "@/types/note";
+import type { Note, NoteTag } from "@/types/note";
 import css from "./NotesPage.module.css";
 import NoteList from "@/components/NoteList/NoteList";
 import SearchBox from "@/components/SearchBox/SearchBox";
@@ -20,15 +20,15 @@ type FetchNotesResponse = {
   perPage: number;
   totalPages: number;
   totalNotes?: number;
+  tag?: NoteTag;
 };
 
 type Props = {
   initialData: FetchNotesResponse;
-  // page: number;
-  // search: string;
+  tag?: NoteTag;
 };
 
-export default function NotesClient({ initialData }: Props) {
+export default function NotesClient({ initialData, tag }: Props) {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -37,8 +37,14 @@ export default function NotesClient({ initialData }: Props) {
   const queryClient = useQueryClient();
 
   const { data, isPending, isError, isLoading } = useQuery<FetchNotesResponse>({
-    queryKey: ["notes", page, debouncedSearch],
-    queryFn: () => fetchNotes({ page, perPage: 12, search: debouncedSearch }),
+    queryKey: ["notes", page, debouncedSearch, tag],
+    queryFn: () =>
+      fetchNotes({
+        page,
+        perPage: 12,
+        search: debouncedSearch,
+        tag: tag,
+      }),
     initialData,
     placeholderData: initialData,
   });
