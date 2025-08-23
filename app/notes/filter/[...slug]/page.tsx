@@ -7,7 +7,7 @@ interface NotesPageProps {
 }
 
 export default async function NotesPage({ params }: NotesPageProps) {
-  const input = await params;
+  const input = params;
   const getTagString = input.slug[0] || undefined;
   const filterTag =
     getTagString === "All" || undefined ? undefined : (getTagString as NoteTag);
